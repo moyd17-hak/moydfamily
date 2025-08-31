@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>رسالة مؤيد</title>
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --card:#111827ee; /* gray-900 with alpha */
+      --text:#e5e7eb; /* gray-200 */
+      --accent:#38bdf8; /* sky-400 */
+      --accent-2:#22d3ee; /* cyan-400 */
+      --muted:#94a3b8; /* slate-400 */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 50% -10%, #1e293b, var(--bg));
+      color:var(--text);
+      display:grid;
+      place-items:center;
+    }
+    .card{
+      width:min(92vw,700px);
+      background:linear-gradient(180deg, #0b1222 0%, var(--card) 100%);
+      border:1px solid #1f2937;
+      border-radius:20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(6px);
+    }
+    .header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px
+    }
+    .title{
+      font-size:clamp(20px,3.2vw,28px);
+      font-weight:700;
+      letter-spacing:.3px
+    }
+    .hint{font-size:14px;color:var(--muted)}
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      padding:14px 18px; border-radius:14px; font-weight:700; font-size:16px;
+      color:#0b1222; background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      transition: transform .08s ease, filter .2s ease; box-shadow: 0 8px 22px rgba(34,211,238,.25);
+    }
+    .btn:active{ transform: translateY(1px) scale(.99);}
+    .msg-cover{
+      display:grid; place-items:center; height:220px; border:1px dashed #334155; border-radius:16px;
+      margin:16px 0; color:var(--muted); background:rgba(2,6,23,.35);
+    }
+    .open{
+      display:none;
+      border:1px solid #334155; border-radius:16px; padding:22px; background:#0b1222cc;
+      animation:fadeIn .45s ease both;
+    }
+    @keyframes fadeIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+    .headline{
+      font-size:clamp(24px,4.6vw,42px);
+      line-height:1.25; font-weight:800; text-align:center;
+      background: linear-gradient(90deg, #e5e7eb, #a5f3fc);
+      -webkit-background-clip: text; background-clip:text; color: transparent;
+      margin: 6px 0 14px 0;
+    }
+    .byline{ text-align:center; font-size:15px; color:var(--muted)}
+    .footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+    .badge{font-size:12px;color:#cbd5e1;background:#0b1222;border:1px solid #334155;padding:6px 10px;border-radius:999px}
+    .glow{position:absolute; inset:auto -30% -30% -30%; height:280px; filter:blur(60px); opacity:.35; background:radial-gradient(closest-side, #38bdf8, transparent 60%)}
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-labelledby="cardTitle">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="header">
+      <div>
+        <div id="cardTitle" class="title">رسالة</div>
+        <div class="hint">اضغط الزر لفتح الرسالة</div>
+      </div>
+      <button id="openBtn" class="btn" type="button" aria-controls="message" aria-expanded="false">فتح الرسالة</button>
+    </div>
+
+    <div id="cover" class="msg-cover" aria-hidden="false">
+      <div>— الرسالة مغلقة —</div>
+    </div>
+
+    <section id="message" class="open" aria-hidden="true">
+      <h1 class="headline" id="mainLine">احذرو سيبراني قادم</h1>
+      <p class="byline">حقوق مؤيد</p>
+    </section>
+
+    <div class="footer">
+      <span class="badge">نسخة تجريبية خفيفة</span>
+      <span class="hint">يمكنك رفع هذا الملف مباشرة على GitHub Pages</span>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const btn = document.getElementById('openBtn');
+      const cover = document.getElementById('cover');
+      const msg = document.getElementById('message');
+
+      function openMessage(){
+        cover.style.display = 'none';
+        msg.style.display = 'block';
+        btn.setAttribute('aria-expanded','true');
+        btn.textContent = 'إغلاق الرسالة';
+        btn.removeEventListener('click', openMessage);
+        btn.addEventListener('click', closeMessage);
+      }
+      function closeMessage(){
+        msg.style.display = 'none';
+        cover.style.display = 'grid';
+        btn.setAttribute('aria-expanded','false');
+        btn.textContent = 'فتح الرسالة';
+        btn.removeEventListener('click', closeMessage);
+        btn.addEventListener('click', openMessage);
+      }
+      btn.addEventListener('click', openMessage);
+
+      // تحسين بسيط: فتح بالكيبورد باستخدام مسافة/إنتر عندما يكون الزر مركز التركيز (يعمل تلقائيًا للأزرار)
+    })();
+  </script>
+</body>
+</html>
